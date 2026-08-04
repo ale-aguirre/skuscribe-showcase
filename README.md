@@ -1,45 +1,45 @@
 <div align="center">
 
-# SKUSCRIBE
+# SKUscribe
 
-[![Live](https://img.shields.io/badge/LIVE-skuscribe.com-28c840?style=for-the-badge&logo=vercel&logoColor=white)](https://skuscribe.com)
-[![Private](https://img.shields.io/badge/Source-Private-FF6B6B?style=for-the-badge&logo=github&logoColor=white)]()
+**AI listing generator for Amazon and Etsy sellers.**
 
-**AI-powered listing generator for Amazon and Etsy sellers.**
+[skuscribe.com](https://skuscribe.com) · source private
 
 </div>
 
 ---
 
-## What is Skuscribe?
+## What it does
 
-Skuscribe automates the creation of optimized product listings for e-commerce sellers. Users input a product and get SEO-ready titles, bullet points, and descriptions tailored for Amazon and Etsy algorithms — in seconds.
+Sellers describe a product and get SEO-ready titles, bullet points and descriptions
+formatted for Amazon and Etsy, generated through an LLM pipeline.
 
-- **AI pipelines** — automated LLM chains for listing generation
-- **Multi-platform** — Amazon and Etsy format support
-- **SaaS model** — subscription billing via Stripe
-- **Production users** — live with paying customers
+Built solo: auth, subscription tiers, Stripe billing, the generation pipeline and the
+whole frontend. About 37k lines of TypeScript, deployed and running.
 
----
+## Engineering notes
 
-## Tech Stack
+- **Structured generation** — each marketplace has hard limits (title length, bullet
+  count, forbidden characters). The pipeline validates against those constraints
+  before a listing is shown, so output is never rejected by the platform later.
+- **Tiered billing** — Stripe subscriptions with usage limits per tier, enforced
+  server side rather than in the UI.
+- **Multi-tenant data** — per-user isolation through Supabase row level security.
 
-[![Skills](https://skillicons.dev/icons?i=nextjs,ts,supabase,vercel&theme=dark)](https://skuscribe.com)
+## Stack
 
 | Layer | Tech |
-|-------|------|
-| Frontend | Next.js · TypeScript · Tailwind CSS |
-| Backend | Supabase (DB + Auth) · Node.js |
-| AI | OpenAI API · LLM prompt pipelines |
-| Payments | Stripe (subscription model) |
+|---|---|
+| Frontend | Next.js · TypeScript · Tailwind |
+| Backend | Supabase (Postgres, auth, RLS) · Prisma · Node.js |
+| AI | LLM prompt pipeline with per-marketplace constraints |
+| Payments | Stripe subscriptions |
 | Deploy | Vercel |
 
 ---
 
 <div align="center">
-
-*Source code is private.*
-
-[Try Skuscribe](https://skuscribe.com) · [Contact](mailto:aguirrealexis.cba@gmail.com)
-
+<sub>Source is private. Happy to walk through the architecture.</sub><br>
+<sub><a href="mailto:aguirrealexis.cba@gmail.com">aguirrealexis.cba@gmail.com</a></sub>
 </div>
